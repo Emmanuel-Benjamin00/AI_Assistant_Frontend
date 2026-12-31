@@ -218,6 +218,18 @@ button.chip {
   opacity: 0.85;
 }
 
+.doc-section {
+  margin-bottom: 1.5rem;
+}
+
+.doc-section summary {
+  cursor: pointer;
+}
+
+.doc-section summary h2 {
+  display: inline;
+}
+
 .doc-list {
   list-style: none;
   margin: 0.5rem 0 0;

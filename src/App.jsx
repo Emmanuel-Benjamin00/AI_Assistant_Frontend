@@ -40,24 +40,28 @@ function App() {
         <AskPanel />
 
         <section className="card">
-          <h2>Indexed documents</h2>
+          <details className="doc-section" open>
+            <summary>
+              <h2>Indexed documents{documents.length > 0 && ` (${documents.length})`}</h2>
+            </summary>
+            {!documentsError && documents.length === 0 && <p className="hint">No documents yet.</p>}
+            {documents.length > 0 && (
+              <ul className="doc-list">
+                {documents.map((d) => (
+                  <li key={d.id}>
+                    <span>{d.title}</span>
+                    <span className="doc-meta">
+                      {SOURCE_LABELS[d.source] ?? d.source} · {d.chunks} chunks
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </details>
           {documentsError && (
             <p className="feedback error" role="alert">
               {documentsError}
             </p>
-          )}
-          {!documentsError && documents.length === 0 && <p className="hint">No documents yet.</p>}
-          {documents.length > 0 && (
-            <ul className="doc-list">
-              {documents.map((d) => (
-                <li key={d.id}>
-                  <span>{d.title}</span>
-                  <span className="doc-meta">
-                    {SOURCE_LABELS[d.source] ?? d.source} · {d.chunks} chunks
-                  </span>
-                </li>
-              ))}
-            </ul>
           )}
 
           <IngestPanel onIngested={refreshDocuments} />
