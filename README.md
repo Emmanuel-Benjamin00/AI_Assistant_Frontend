@@ -235,7 +235,7 @@ The backend has no `OPENAI_API_KEY`. Add it to the backend's `.env` and restart 
 A field failed validation — usually an empty title or text, text over 100,000 characters, or a *Top K* outside 1–10.
 
 **Deploying to Azure**
-See [DEPLOY_AZURE.md](https://github.com/Emmanuel-Benjamin00/AI_Assistant_Backend/blob/dev/DEPLOY_AZURE.md) in the backend repo; this app deploys to Azure Static Web Apps.
+See [DEPLOYMENT.md](https://github.com/Emmanuel-Benjamin00/AI_Assistant_Backend/blob/dev/docs/DEPLOYMENT.md) in the backend repo; this app deploys to Azure Static Web Apps.
 
 **The answer says there is no indexed content**
 Nothing has been ingested into that database yet. Use the **Add a document** panel first.
