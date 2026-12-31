@@ -67,7 +67,32 @@ function App() {
         <AskPanel serverReady={serverReady} wakeServer={wakeServer} />
 
         <section className="card">
-          <h2>Indexed documents</h2>
+          <details className="doc-section" open>
+            <summary>
+              <h2>Indexed documents{documents.length > 0 && ` (${documents.length})`}</h2>
+            </summary>
+            {!documentsError && documents.length === 0 && (
+              <p className="hint" role="status">
+                {serverReady
+                  ? 'No documents yet.'
+                  : waking
+                    ? `Waking up the server, hang on. ${COLD_START_NOTE}`
+                    : 'Loading documents…'}
+              </p>
+            )}
+            {documents.length > 0 && (
+              <ul className="doc-list">
+                {documents.map((d) => (
+                  <li key={d.id}>
+                    <span>{d.title}</span>
+                    <span className="doc-meta">
+                      {SOURCE_LABELS[d.source] ?? d.source} · {d.chunks} chunks
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </details>
           {documentsError && (
             <div className="feedback error" role="alert">
               <p>{documentsError}</p>
@@ -77,27 +102,6 @@ function App() {
                 </button>
               )}
             </div>
-          )}
-          {!documentsError && documents.length === 0 && (
-            <p className="hint" role="status">
-              {serverReady
-                ? 'No documents yet.'
-                : waking
-                  ? `Waking up the server, hang on. ${COLD_START_NOTE}`
-                  : 'Loading documents…'}
-            </p>
-          )}
-          {documents.length > 0 && (
-            <ul className="doc-list">
-              {documents.map((d) => (
-                <li key={d.id}>
-                  <span>{d.title}</span>
-                  <span className="doc-meta">
-                    {SOURCE_LABELS[d.source] ?? d.source} · {d.chunks} chunks
-                  </span>
-                </li>
-              ))}
-            </ul>
           )}
 
           <IngestPanel
